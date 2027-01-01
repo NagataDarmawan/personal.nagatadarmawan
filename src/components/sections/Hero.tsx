@@ -182,7 +182,7 @@ export default function HeroSection({ isReady = true }: HeroSectionProps) {
               href="https://portfolionagatadarmawan.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center sm:justify-start gap-1.5 w-full sm:w-fit text-xs sm:text-sm text-orange-500 hover:text-orange-400 transition-colors duration-200 cursor-pointer pt-1"
+              className="group inline-flex items-center justify-center sm:justify-start gap-2 w-full sm:w-fit px-5 py-2.5 rounded-none border border-orange-500/40 bg-zinc-950/60 hover:border-orange-400 hover:bg-orange-500/10 text-xs sm:text-sm font-medium text-orange-400 hover:text-orange-300 transition-all duration-300 cursor-pointer mt-1"
             >
               <span>Kunjungi Portfolio Lengkap</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
