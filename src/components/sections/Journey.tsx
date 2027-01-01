@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { JOURNEY_TEXT } from '@/constants/journeyData';
 import { staggerContainer as containerVariants, journeyItemVariants as itemVariants } from '@/animations/variants';
@@ -19,7 +20,7 @@ export default function JourneySection() {
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           className="w-full lg:max-w-2xl xl:max-w-3xl pl-6 sm:pl-12 lg:pl-20 pr-6 sm:pr-12 lg:pr-12 space-y-6 z-10"
         >
           <div className="space-y-2">
@@ -65,23 +66,27 @@ export default function JourneySection() {
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="hidden lg:flex absolute right-0 bottom-0 z-0 w-[50vw] max-w-[700px] xl:max-w-[800px] h-full items-center justify-end pointer-events-none"
         >
-          <img 
-            src={JOURNEY_TEXT.image} 
-            alt={JOURNEY_TEXT.closing.author}
-            className="w-full h-full object-cover object-[center_35%] filter drop-shadow-2xl pointer-events-auto"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)',
-              WebkitMaskComposite: 'intersect',
-              maskImage:
-                'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)',
-              maskComposite: 'intersect',
-            }}
-          />
+          <div className="relative w-full h-full">
+            <Image
+              src={JOURNEY_TEXT.image}
+              alt={JOURNEY_TEXT.closing.author}
+              fill
+              sizes="(max-width: 1024px) 0px, 50vw"
+              className="object-cover object-[center_35%] pointer-events-auto"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)',
+                WebkitMaskComposite: 'source-in',
+                maskImage:
+                  'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)',
+                maskComposite: 'intersect',
+              }}
+            />
+          </div>
           <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0A0A0A] to-transparent pointer-events-none" />
         </motion.div>
 

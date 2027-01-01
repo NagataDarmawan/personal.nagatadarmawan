@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { FOOTER_DATA } from "@/constants/footerData";
 import ProjectModal from "@/components/ui/projectModal";
 import { useTypingLoop } from "@/animations/useTypingLoop";
@@ -147,9 +147,13 @@ const renderSocialIcon = (name: string) => {
 };
 
 export default function FooterSection() {
+  const footerRef = useRef<HTMLElement>(null);
+  const isInView = useInView(footerRef, { amount: 0.1 });
+
   const { displayedFirst: displayedTagline } = useTypingLoop(
     FOOTER_DATA.tagline,
     "",
+    isInView,
   );
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -180,6 +184,7 @@ export default function FooterSection() {
 
   return (
     <footer
+      ref={footerRef}
       id="footer"
       className="w-full bg-[#0A0A0A] text-white py-16 px-6 sm:px-12 lg:px-20 font-sans select-none -mt-px"
     >
@@ -187,7 +192,7 @@ export default function FooterSection() {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: false, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.15 }}
         className="max-w-7xl mx-auto space-y-16"
       >
         {/* 1. Tagline dengan Animasi Mengetik & Sosial Media */}

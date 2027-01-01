@@ -23,7 +23,7 @@ export default function NowFocusSection() {
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
           className="space-y-3 max-w-3xl"
         >
           <motion.span 
@@ -65,7 +65,7 @@ export default function NowFocusSection() {
                   variants={isEven ? rightBlockAnimation : leftBlockAnimation}
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   className={`shrink-0 flex items-center justify-center ${
                     isEven 
                       ? 'md:order-1 md:col-span-4' 
@@ -85,7 +85,7 @@ export default function NowFocusSection() {
                   variants={isEven ? leftBlockAnimation : rightBlockAnimation}
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   className={`flex-1 space-y-3 sm:space-y-4 ${
                     isEven ? 'md:order-2 md:col-span-8' : 'md:order-1 md:col-span-8'
                   }`}

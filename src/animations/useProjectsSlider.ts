@@ -1,15 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { PROJECTS_TEXT } from '@/constants/projectsData';
 
-export const useProjectsSlider = () => {
+export const useProjectsSlider = (isActive: boolean = true) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const totalItems = PROJECTS_TEXT.items.length;
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    if (!isPaused) {
+    if (!isPaused && isActive) {
       timerRef.current = setInterval(() => {
         setCurrentIndex((prev) => (prev + 1) % totalItems);
       }, 5000);
@@ -20,7 +20,7 @@ export const useProjectsSlider = () => {
         clearInterval(timerRef.current);
       }
     };
-  }, [totalItems, isPaused]);
+  }, [totalItems, isPaused, isActive]);
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % totalItems);

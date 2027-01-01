@@ -17,17 +17,6 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Opsional: Mengatur kecepatan scroll bawaan agar terasa lebih empuk */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 @theme {
   --color-bg-cream: #EAE7E0;      /* Background Cream/Beige sesuai gambar */
   --color-text-dark: #111111;     /* Teks Hitam Pekat */
@@ -42,8 +31,22 @@ html {
   .border-border-subtle { border-color: #DCD8D0; }
 }
 
-html {
-  scroll-behavior: smooth;
+.hero-image-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-image-mask {
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 15%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 1) 100%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0.4) 88%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 15%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 1) 100%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0.4) 88%, rgba(0, 0, 0, 0) 100%);
+    mask-composite: intersect;
+  }
 }
 
 body {

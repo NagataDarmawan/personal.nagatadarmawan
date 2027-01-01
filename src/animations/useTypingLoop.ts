@@ -3,15 +3,20 @@
 import { useState, useEffect } from 'react';
 import { HeroConfig } from '@/constants/heroData';
 
-export function useTypingLoop(firstName: string, lastName: string, isReady: boolean = true) {
-  const [displayedFirst, setDisplayedFirst] = useState('');
-  const [displayedLast, setDisplayedLast] = useState('');
+export function useTypingLoop(
+  firstName: string,
+  lastName: string,
+  isReady: boolean = true,
+) {
+  // Start with full text so SSR & first paint immediately render the complete heading (LCP & SEO)
+  const [displayedFirst, setDisplayedFirst] = useState(firstName);
+  const [displayedLast, setDisplayedLast] = useState(lastName);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (!isReady) return;
 
-    let timer: NodeJS.Timeout;
+    let timer: ReturnType<typeof setTimeout>;
 
     if (!isDeleting) {
       if (displayedFirst.length < firstName.length) {

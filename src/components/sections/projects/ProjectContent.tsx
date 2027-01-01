@@ -29,9 +29,9 @@ export default function ProjectContent({
           </span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-none drop-shadow-md">
+        <h3 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-none drop-shadow-md">
           {currentProject.title}
-        </h1>
+        </h3>
 
         <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-medium max-w-xl">
           {currentProject.description}

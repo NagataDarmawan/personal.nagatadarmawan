@@ -18,7 +18,7 @@ export default function AboutSection() {
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           className="max-w-4xl px-4 sm:px-0"
         >
           <motion.h2
@@ -36,7 +36,7 @@ export default function AboutSection() {
             variants={itemVariants}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             className="lg:col-span-6 w-full flex justify-center items-center relative"
           >
             <div className="relative w-full h-[420px] sm:h-[600px] max-w-none sm:max-w-lg overflow-hidden">
@@ -44,9 +44,8 @@ export default function AboutSection() {
                 src="/nagatahp2.jpg"
                 alt="Nagata Darmawan"
                 fill
-                priority
-                sizes="100vw"
-                className="object-cover object-top grayscale contrast-125 filter"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-top grayscale contrast-125"
                 style={{
                   WebkitMaskImage:
                     "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%), linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%)",
@@ -67,7 +66,7 @@ export default function AboutSection() {
             variants={containerVariants}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             className="lg:col-span-6 flex flex-col justify-between space-y-6 sm:space-y-8 text-sm sm:text-base md:text-lg leading-relaxed text-[#5F5F5B] px-4 sm:px-0"
           >
             <div className="space-y-4">
