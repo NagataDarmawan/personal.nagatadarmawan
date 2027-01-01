@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import Preloader from '@/components/common/Preloader';
 import SmoothScroll from '@/components/common/SmoothScroll';
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-bg-main text-text-primary antialiased">
+        <Preloader />
         {/* SmoothScroll Membungkus Konten Utama Website */}
         <SmoothScroll>
           <main>{children}</main>
